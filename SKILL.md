@@ -39,6 +39,73 @@ This skill is pure markdown + Python scripts. Any agent that can:
 
 No API keys, no proprietary integrations, no lock-in.
 
+## Phase 0: Agent setup instructions (automatic)
+
+When a user gives an agent this skill (via GitHub link or cloned folder), the agent MUST run Phase 0 automatically before anything else. The agent handles all of this — the user should not need to manually install anything.
+
+### Step 1: Verify Python
+
+```bash
+python3 --version
+```
+
+If Python 3.8+ is not found, tell the user to install it:
+- macOS: `brew install python@3.14`
+- Linux: `sudo apt install python3` or equivalent
+- Windows: Download from python.org
+
+### Step 2: Install dependencies
+
+The agent should run this automatically:
+
+```bash
+pip3 install --user playwright cryptography 2>/dev/null || pip3 install --break-system-packages playwright cryptography
+python3 -m playwright install chromium
+```
+
+Note: On macOS with Homebrew Python, `--break-system-packages` may be needed. Try `--user` first.
+
+### Step 3: Create the skill directory
+
+The agent should know where its own skills live. If the skill was given via GitHub link and isn't already in the agent's skills folder, the agent should:
+
+```bash
+# Hermes: ~/.hermes/skills/social-media/linkedin-corporate-tribute/
+# Claude Code: .claude/skills/ or project .skills/
+# Cursor: just read from wherever it was cloned
+git clone https://github.com/blakep-lms/linkedin-corporate-tribute.git <skill-dir>
+```
+
+### Step 4: One-time LinkedIn login
+
+The agent CANNOT do this step — it requires the user. The agent should:
+
+1. Tell the user: "I need you to log into LinkedIn once so I can capture your session."
+2. Run the setup script:
+   ```bash
+   cd <skill-dir> && python3 scripts/linkedin_post.py --setup
+   ```
+3. This opens a browser window. The user logs into LinkedIn, completes any 2FA, and presses Enter in the terminal when they see their feed.
+4. The session is saved automatically. The user never needs to do this again unless cookies expire (weeks/months).
+
+### Step 5: Harvest posts and build voice fingerprint
+
+The agent runs both automatically:
+
+```bash
+cd <skill-dir>
+python3 scripts/linkedin_harvest.py --profile-url "https://linkedin.com/in/USERNAME"
+python3 scripts/voice_fingerprint.py --input voice_samples/posts.jsonl --output voice_fingerprint.json
+```
+
+If the user doesn't know their LinkedIn URL, the agent can find it by navigating to their profile via the browser session.
+
+### Step 6: Ready
+
+The agent confirms: "Voice captured. Tell me what happened (promotion, job change, layoff, etc.) and I'll generate posts in your voice."
+
+**The user experience should be:** give the GitHub link to your agent, say "set this up," follow one prompt to log into LinkedIn, and you're done.
+
 ## Prerequisites
 
 - Python 3.8+ on PATH
