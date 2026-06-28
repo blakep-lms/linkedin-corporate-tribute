@@ -1,0 +1,17 @@
+# LinkedIn Corporate Tribute — Python dependencies
+#
+# Core scripts (voice_fingerprint.py, cookie_extractor.py):
+#   - Use Python stdlib only for the basic path
+#   - cookie_extractor.py needs 'cryptography' for Chrome cookie decryption
+#
+# Browser-based scripts (linkedin_harvest.py, linkedin_post.py browser fallback, x_post.py browser fallback):
+#   - Need playwright + chromium browser
+#
+# HTTP posting (linkedin_post.py, x_post.py):
+#   - Uses urllib (stdlib) — no extra deps needed if cookies are available
+
+# For Chrome cookie decryption (macOS/Linux):
+cryptography>=41.0.0
+
+# For browser-based harvesting and posting fallback:
+playwright>=1.40.0
