@@ -1,0 +1,68 @@
+{
+  "schema": "lms-derived-code-map-v1",
+  "type": "derived-code-map",
+  "authority": "derived-noncanonical",
+  "canonical": false,
+  "xtrace_ingest": "deny",
+  "project": "linkedin-corporate-tribute",
+  "canonical_vault_owner": "silas/products/linkedin-corporate-tribute",
+  "repository": "blakep-lms/linkedin-corporate-tribute",
+  "source_ref": "main",
+  "source_commit": "21fd375a40bfb025e92e29cf6c7a79f0604a1795",
+  "openwiki_version": "0.3.1",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-08-11T02:51:44.143323+00:00",
+  "wiki_files": 11,
+  "mermaid_blocks": 6,
+  "manifest": [
+    {
+      "path": "wiki/.last-update.json",
+      "sha256": "e92e56bcbcdd9b487dc7eb7f893aba41f9544c95248f5726246cf708de1a751b"
+    },
+    {
+      "path": "wiki/INSTRUCTIONS.md",
+      "sha256": "6c199695a0042aa28e3d804dcb30539cf375c34054769c853dc3eb2faf814b58"
+    },
+    {
+      "path": "wiki/_skeleton.md",
+      "sha256": "17ace62be0f60e33926d71217d846960d0e972ca332b4714b3804463b85abaf1"
+    },
+    {
+      "path": "wiki/architecture/cli-tools.md",
+      "sha256": "a43051cff07c5299d014fe795628867e9aa08e7f8f50861174a9154339de1a1d"
+    },
+    {
+      "path": "wiki/architecture/index.md",
+      "sha256": "406c93f15267f05591f9395c25be3bd49df507806ed72721d45d5c85f7d101f9"
+    },
+    {
+      "path": "wiki/architecture/overview.md",
+      "sha256": "d31594896dbe3cfa65443597b0fa723ebcc9529c59fa1842c2fec852079cd884"
+    },
+    {
+      "path": "wiki/architecture/posting-engines.md",
+      "sha256": "32a136c91e183a94d774f2925a0b7ccbd0f2a001ff515ca09b596d48b55f8c0f"
+    },
+    {
+      "path": "wiki/index.md",
+      "sha256": "f411a182200ab1df102bd4a5cde165b862ee97f229f5f15cfe960168e9045a68"
+    },
+    {
+      "path": "wiki/quickstart.md",
+      "sha256": "37a5b033e814d96ee60951e0adc36a1fb2291a97a2a1f66ba2a4e26d4108c799"
+    },
+    {
+      "path": "wiki/workflows/index.md",
+      "sha256": "b50142123e8f7693b55a60a108c0d9bf181ab0f0be218ff61d2c9b4297f5f105"
+    },
+    {
+      "path": "wiki/workflows/templates-and-guidance.md",
+      "sha256": "a866dbf0a74cf8485b6418b268e08ede6704808163f8b7c1f6b4eb463ac1ea24"
+    },
+    {
+      "path": "wiki/workflows/voice-matching.md",
+      "sha256": "cafcc3e2846057398648b751ea9f5a81be281debe097a7cbae953a3c42d83dd2"
+    }
+  ]
+}
